@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有料職業紹介事業・登録支援事業のご案内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#173A5E;      /* 採用企業様 */
+    --navy-deep:#0F2A45;
+    --orange:#E8820C;    /* 当社 */
+    --orange-soft:#FCEEDB;
+    --green:#1F9D57;     /* 人材 */
+    --ink:#1A2026;
+    --muted:#5B6670;
+    --line:#E2E6EB;
+    --paper:#FFFFFF;
+    --mist:#F6F8FA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:#0c1116;
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* fixed-size stage scaled to viewport */
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{
+    position:relative;width:1280px;height:720px;flex:none;
+    background:var(--paper);
+    transform-origin:center center;
+    box-shadow:0 24px 70px rgba(0,0,0,.5);
+    overflow:hidden;
+  }
+  .slide{
+    position:absolute;inset:0;
+    padding:62px 72px;
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;
+    transition:opacity .38s ease, transform .38s ease;
+    transform:translateY(14px);
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none}
+  .brand{position:absolute;right:26px;bottom:16px;font-size:12px;font-weight:500;color:#9AA4AE;letter-spacing:.03em;z-index:5;pointer-events:none}
+
+  /* category tab */
+  .tab{
+    display:inline-block;align-self:flex-start;
+    font-size:18px;font-weight:700;letter-spacing:.04em;
+    color:#fff;padding:7px 18px;border-radius:4px;margin-bottom:22px;
+  }
+  .tab.t-navy{background:var(--navy)}
+  .tab.t-slate{background:#3C4754}
+  .tab.t-orange{background:var(--orange)}
+
+  h1.title{font-size:52px;font-weight:900;line-height:1.18;color:var(--ink);letter-spacing:.01em}
+  h2.head{font-size:46px;font-weight:900;line-height:1.2;color:var(--ink);margin-bottom:30px}
+  .accent{color:var(--orange)}
+  .navy-tx{color:var(--navy)}
+
+  /* ===== Cover ===== */
+  .cover{justify-content:center;text-align:center;align-items:center;padding:0 80px}
+  .cover .keyline{width:62px;height:5px;background:var(--orange);margin:26px 0}
+  .cover h1{font-size:58px;font-weight:900;line-height:1.22;color:var(--navy-deep)}
+  .cover .sub{font-size:25px;color:var(--muted);font-weight:500;margin-top:20px}
+  .badges{display:flex;gap:14px;margin-top:46px;flex-wrap:wrap;justify-content:center}
+  .badge{
+    border:1.5px solid var(--line);border-radius:8px;padding:14px 22px;text-align:left;
+    background:var(--mist);
+  }
+  .badge .lbl{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+  .badge .val{font-size:21px;color:var(--navy);font-weight:700;margin-top:3px}
+  .badge .val.todo{color:var(--orange)}
+  .cover .org{position:absolute;bottom:56px;font-size:18px;color:var(--muted);font-weight:500}
+
+  /* ===== one-liner ===== */
+  .strike{position:relative;color:var(--muted)}
+  .strike::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:4px;background:#9AA4AE;transform:rotate(-6deg)}
+  .lead{font-size:38px;font-weight:900;line-height:1.5}
+  .lead .hl{background:var(--orange);color:#fff;padding:2px 12px;border-radius:5px}
+  .note-rule{margin-top:auto;border-top:1px solid var(--line);padding-top:20px;font-size:22px;font-weight:700;color:var(--ink)}
+
+  /* ===== 3 actors triangle ===== */
+  .triwrap{flex:1;position:relative;margin-top:6px}
+  .actor{position:absolute;width:300px;border-radius:8px;color:#fff;text-align:center}
+  .actor .name{font-size:30px;font-weight:900;padding:26px 0}
+  .actor .desc{font-size:16.5px;color:var(--ink);font-weight:500;line-height:1.55;margin-top:12px}
+  .a-navy{background:var(--navy);left:50%;top:0;transform:translateX(-50%)}
+  .a-orange{background:var(--orange);left:64px;bottom:30px}
+  .a-green{background:var(--green);right:64px;bottom:30px}
+  .triline{position:absolute;height:3px;background:#AEB6BE}
+  .legend{position:absolute;right:0;top:0;display:flex;gap:16px}
+  .legend span{font-size:14px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+  .dot{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+  /* ===== horizontal flow ===== */
+  .flow{display:flex;align-items:stretch;gap:0;flex:1;margin-top:8px}
+  .step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+  .step .num{width:34px;height:34px;border-radius:50%;background:#3C4754;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step .box{width:100%;border-radius:7px;color:#fff;font-weight:900;font-size:20px;padding:30px 6px;display:flex;align-items:center;justify-content:center;min-height:104px}
+  .step .cap{font-size:15px;font-weight:700;color:var(--muted);margin-top:14px;line-height:1.4}
+  .b-navy{background:var(--navy)} .b-orange{background:var(--orange)} .b-green{background:var(--green)}
+  .arrow{display:flex;align-items:center;justify-content:center;width:46px;color:#AEB6BE;font-size:30px;font-weight:700;align-self:center;margin-top:60px}
+  .flow-foot{margin-top:34px;background:var(--orange-soft);border-left:5px solid var(--orange);padding:18px 24px;font-size:20px;font-weight:700;color:var(--ink)}
+
+  /* ===== money flow (svg) ===== */
+  .svgflow{flex:1;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .svgflow svg{width:100%;height:100%;max-height:340px}
+  .sf-box{font-weight:900}
+  .sf-lbl{font-weight:700}
+  .money-foot{margin-top:18px;background:var(--mist);border-radius:8px;padding:18px 24px;font-size:16.5px;color:var(--ink);line-height:1.65}
+  .money-foot b{color:var(--orange)}
+
+  /* ===== guarantee ===== */
+  .guard{display:flex;gap:30px;flex:1;margin-top:6px}
+  .gleft{flex:1.1;display:flex;flex-direction:column;justify-content:center}
+  .gleft p{font-size:23px;line-height:1.7;font-weight:500}
+  .gleft .big{font-size:30px;font-weight:900;margin-bottom:18px}
+  .gcards{flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center}
+  .gcard{border:2px solid var(--line);border-radius:10px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:relative;background:#fff}
+  .gcard .term{font-size:19px;font-weight:700;color:var(--navy)}
+  .gcard .pcell{display:flex;align-items:center;gap:12px}
+  .gtag{font-size:13px;font-weight:700;color:#fff;background:#9AA4AE;border-radius:999px;padding:3px 11px;letter-spacing:.04em}
+  .gcard .pct{font-size:34px;font-weight:900;color:var(--orange);line-height:1}
+  .gcard .pct small{font-size:16px;color:var(--muted);font-weight:700}
+  .ghead-note{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-size:16px;font-weight:700;color:var(--orange)}
+  .ghead-note .pill{background:var(--orange);color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;letter-spacing:.05em}
+  .gnote{margin-top:22px;background:var(--orange-soft);border-left:5px solid var(--orange);border-radius:6px;padding:16px 22px;font-size:15.5px;color:var(--ink);line-height:1.7;font-weight:500}
+  .gnote b{color:#B5610A}
+
+  /* ===== support grid ===== */
+  .sgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px;align-content:center}
+  .scard{background:var(--mist);border-radius:10px;padding:20px 18px;border-top:4px solid var(--orange)}
+  .scard .si{font-size:26px;margin-bottom:8px}
+  .scard .st{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+  .scard .sd{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .sfoot{margin-top:24px;font-size:17px;color:var(--muted);font-weight:500}
+  .sfoot b{color:var(--navy)}
+
+  /* ===== nested employer/talent ===== */
+  .nest{display:flex;gap:34px;flex:1;align-items:center;margin-top:6px}
+  .ntext{flex:1}
+  .ntext p{font-size:21px;line-height:1.75;margin-bottom:18px;font-weight:500}
+  .ntext .strong{font-size:27px;font-weight:900;line-height:1.5}
+  .nfig{width:320px;height:300px;background:var(--orange);border-radius:10px;position:relative;display:flex;align-items:flex-start;justify-content:center}
+  .nfig .inner{width:62%;height:55%;background:var(--green);margin-top:0;border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px}
+  .nfig .blabel{position:absolute;bottom:18px;color:#fff;font-weight:900;font-size:19px;width:100%;text-align:center}
+
+  /* ===== comparison table ===== */
+  .ctable{margin-top:14px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .crow{display:grid;grid-template-columns:1.1fr 1.5fr 1.4fr}
+  .crow>div{padding:20px 22px;display:flex;align-items:center;font-size:19px;border-bottom:1px solid var(--line)}
+  .crow:last-child>div{border-bottom:none}
+  .crow .c0{font-weight:700;color:var(--muted);background:var(--mist)}
+  .crow .c1{font-weight:700;color:var(--ink);justify-content:center;text-align:center;background:var(--orange-soft)}
+  .crow .c2{color:var(--muted);justify-content:center;text-align:center}
+  .crow.headrow .c0{background:#EEF1F4}
+  .crow.headrow .c1{background:var(--orange);color:#fff;font-weight:900;justify-content:center}
+  .crow.headrow .c2{background:#D7DCE1;color:#3C4754;font-weight:900;justify-content:center}
+  .ours-tag{position:absolute}
+
+  /* ===== summary / CTA ===== */
+  .sumlist{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .sitem{display:flex;gap:22px;align-items:flex-start}
+  .sitem .n{flex:0 0 56px;height:56px;background:var(--orange);color:#fff;font-size:28px;font-weight:900;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .sitem .tx{font-size:23px;font-weight:500;line-height:1.55;padding-top:5px}
+  .sitem .tx b{font-weight:900}
+  .cta{margin-top:26px;background:var(--navy);border-radius:12px;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+  .cta .ct-l .k{font-size:16px;color:#A9C4DE;font-weight:700;letter-spacing:.05em}
+  .cta .ct-l .v{font-size:27px;font-weight:900;margin-top:4px}
+  .cta .ct-r{text-align:right;font-size:16px;line-height:1.7;font-weight:500}
+  .cta .ct-r .todo{color:var(--orange);font-weight:700}
+
+  /* nav chrome */
+  #chrome{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px;z-index:10}
+  .navbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .navbtn:hover{background:rgba(255,255,255,.24)}
+  .navbtn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  #counter{color:#cdd5dd;font-size:15px;font-weight:600;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+  #progress{position:fixed;top:0;left:0;height:4px;background:var(--orange);z-index:11;transition:width .35s ease}
+  .hint{position:fixed;bottom:70px;left:0;right:0;text-align:center;color:#7c8896;font-size:12.5px;z-index:9;transition:opacity .6s ease}
+  @media print{body{background:#fff}#chrome,#progress,.hint{display:none}}
+  @media (max-width:760px){
+    #chrome{gap:12px;padding:10px}
+    .navbtn{width:42px;height:42px;font-size:19px}
+    #counter{font-size:13px;min-width:48px}
+    .hint{bottom:60px;font-size:11px}
+  }
+  html,body{overscroll-behavior:none;touch-action:manipulation}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+  <!-- 1. COVER -->
+  <section class="slide cover active">
+    <h1>有料職業紹介事業<br>登録支援事業のご案内</h1>
+    <div class="keyline"></div>
+    <div class="sub">企業様と人材をつなぐ、直接雇用のパートナー</div>
+    <div class="badges">
+      <div class="badge"><div class="lbl">有料職業紹介事業 許可番号</div><div class="val">20-ユ-300218</div></div>
+      <div class="badge"><div class="lbl">登録支援機関</div><div class="val">申請中</div></div>
+    </div>
+    <div class="org">株式会社キムフーズ</div>
+  </section>
+
+  <!-- 2. ONE-LINER -->
+  <section class="slide">
+    <span class="tab t-slate">事業全体について</span>
+    <p class="lead" style="margin-bottom:34px">当社は、人材を<span class="strike">「派遣」</span>する会社ではありません。</p>
+    <p class="lead">
+      人材を採用したい<span class="navy-tx">「企業様」</span>と、仕事を探している<span style="color:var(--green)">「求職者様」</span>の間に入り、<br>
+      双方の<span class="hl">「直接雇用契約」</span>の成立をサポートする会社です。
+    </p>
+    <div class="note-rule">雇用主は当社ではなく、採用する企業様となります。</div>
+  </section>
+
+  <!-- 3. THREE ACTORS -->
+  <section class="slide">
+    <span class="tab t-slate">事業全体について</span>
+    <h2 class="head">本事業に関わる「3つの登場人物」</h2>
+    <div class="triwrap">
+      <div class="legend">
+        <span><i class="dot" style="background:var(--navy)"></i>企業様</span>
+        <span><i class="dot" style="background:var(--orange)"></i>当社</span>
+        <span><i class="dot" style="background:var(--green)"></i>人材</span>
+      </div>
+      <div class="actor a-navy"><div class="name">採用企業様</div><div class="desc" style="color:#fff;padding:0 16px 22px">当社へ求人を共有し、<br>条件に合う人材の紹介を受ける</div></div>
+      <div class="actor a-orange"><div class="name">当社</div><div class="desc" style="color:#fff;padding:0 16px 22px">企業様と人材の間に入り、<br>マッチング・条件確認・入社支援</div></div>
+      <div class="actor a-green"><div class="name">求職者・紹介人材</div><div class="desc" style="color:#fff;padding:0 16px 22px">希望条件や在留資格等を確認の上、<br>企業様へ紹介される</div></div>
+    </div>
+  </section>
+
+  <!-- 4. FLOW (merged) -->
+  <section class="slide">
+    <span class="tab t-navy">日本人材の場合</span>
+    <h2 class="head">人材紹介の流れ（採用決定〜勤務開始）</h2>
+    <div class="flow">
+      <div class="step"><div class="num">1</div><div class="box b-navy">求人の相談</div><div class="cap">企業様→当社<br>求人内容の共有</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">2</div><div class="box b-orange">人材を探す</div><div class="cap">当社が条件に<br>合う人材を探索</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">3</div><div class="box b-orange">人材を紹介</div><div class="cap">当社→企業様<br>候補者をご紹介</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">4</div><div class="box b-navy">面接・選考</div><div class="cap">企業様⇄求職者<br>面接・条件すり合わせ</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">5</div><div class="box b-green">直接雇用・勤務開始</div><div class="cap">企業様と人材が<br>直接雇用契約を締結</div></div>
+    </div>
+    <div class="flow-foot">契約を結ぶのは「企業様」と「人材」。当社は間に入って成立まで支援します。</div>
+  </section>
+
+  <!-- 5. MONEY (japanese) -->
+  <section class="slide">
+    <span class="tab t-navy">日本人材の場合</span>
+    <h2 class="head">お金の流れ（紹介手数料のみ）</h2>
+    <div class="svgflow">
+      <svg viewBox="0 0 1136 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="お金の流れ図">
+        <defs>
+          <marker id="arrG" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#475360"/></marker>
+          <marker id="arrO" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#E8820C"/></marker>
+        </defs>
+        <line x1="262" y1="62" x2="876" y2="62" stroke="#475360" stroke-width="3" marker-end="url(#arrG)"/>
+        <text x="569" y="46" text-anchor="middle" fill="#1A2026" font-size="21" font-weight="900">直接雇用</text>
+        <text x="569" y="88" text-anchor="middle" fill="#5B6670" font-size="15" font-weight="700">給与・社会保険・労務管理等</text>
+        <line x1="125" y1="104" x2="125" y2="194" stroke="#E8820C" stroke-width="3" marker-end="url(#arrO)"/>
+        <text x="152" y="157" fill="#E8820C" font-size="18" font-weight="900">紹介手数料の支払い</text>
+        <rect x="0" y="20" width="250" height="84" rx="9" fill="#173A5E"/>
+        <text x="125" y="72" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">採用企業様</text>
+        <rect x="886" y="20" width="250" height="84" rx="9" fill="#1F9D57"/>
+        <text x="1011" y="72" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">日本人材</text>
+        <rect x="0" y="200" width="250" height="84" rx="9" fill="#E8820C"/>
+        <text x="125" y="252" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">当社</text>
+      </svg>
+    </div>
+    <div class="money-foot">
+      採用が決定し直接雇用契約を結んだ際に<b>のみ</b>、企業様から当社へ紹介手数料をお支払いいただきます。<br>
+      <b>※想定年収の20〜30%程度</b>（一般的な相場は30〜35%。詳細は契約書にて定めます）
+    </div>
+  </section>
+
+  <!-- 6. GUARANTEE (new) -->
+  <section class="slide">
+    <span class="tab t-navy">日本人材の場合</span>
+    <h2 class="head" style="margin-bottom:6px">早期退職時の「返金保証」</h2>
+    <div class="ghead-note"><span class="pill">あくまで目安</span>下記の率・期間は一例です。実際の条件は契約時に取り決めます。</div>
+    <div class="guard">
+      <div class="gleft">
+        <p class="big">採用後すぐに退職してしまった<br>場合も、ご安心ください。</p>
+        <p>万が一、紹介した人材が早期に退職した場合は、<br>在籍期間に応じて紹介手数料の一部を返金いたします。</p>
+      </div>
+      <div class="gcards">
+        <div class="gcard"><span class="term">入社 1ヶ月未満で退職</span><span class="pcell"><span class="gtag">目安</span><span class="pct">80<small>% 返金</small></span></span></div>
+        <div class="gcard"><span class="term">入社 1〜3ヶ月で退職</span><span class="pcell"><span class="gtag">目安</span><span class="pct">50<small>% 返金</small></span></span></div>
+      </div>
+    </div>
+    <div class="gnote"><b>※上記はあくまで一般的な目安であり、保証を約束するものではありません。</b>保証期間・返金率・免責事由は契約内容により定めます。リプレイス（代替人材の無償ご紹介）でのご対応も可能です。</div>
+  </section>
+
+  <!-- 7. FOREIGN: scheme -->
+  <section class="slide">
+    <span class="tab t-navy">外国人材の場合</span>
+    <h2 class="head">外国人材の紹介 ＋ 登録支援スキーム</h2>
+    <div class="nest">
+      <div class="ntext">
+        <p>直接雇用契約を結ぶ点は、<b>日本人材と同じ</b>です。</p>
+        <p>ただし外国人材の場合、採用後も在留資格の手続きや<br>生活面の継続的な支援が必要となります。</p>
+        <p class="strong navy-tx">そのため当社が「登録支援機関」<br>として、支援・管理業務を受託します。</p>
+      </div>
+      <div class="nfig">
+        <div class="inner">外国人材</div>
+        <div class="blabel">当社が支援・管理で支える</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SUPPORT GRID (new substance) -->
+  <section class="slide">
+    <span class="tab t-navy">外国人材の場合</span>
+    <h2 class="head">登録支援機関として行う支援</h2>
+    <div class="sgrid">
+      <div class="scard"><div class="si">📋</div><div class="st">事前ガイダンス</div><div class="sd">労働条件・業務内容の母国語説明</div></div>
+      <div class="scard"><div class="si">✈️</div><div class="st">空港送迎</div><div class="sd">入国・帰国時の送迎対応</div></div>
+      <div class="scard"><div class="si">🏠</div><div class="st">住居・生活契約</div><div class="sd">住まい・口座・携帯等の手続き支援</div></div>
+      <div class="scard"><div class="si">🧭</div><div class="st">生活オリエンテーション</div><div class="sd">ルール・交通・防災等の案内</div></div>
+      <div class="scard"><div class="si">🗣️</div><div class="st">日本語学習支援</div><div class="sd">学習機会の情報提供・案内</div></div>
+      <div class="scard"><div class="si">💬</div><div class="st">相談・苦情対応</div><div class="sd">母国語での相談窓口</div></div>
+      <div class="scard"><div class="si">📑</div><div class="st">行政手続き</div><div class="sd">在留・各種届出の同行・補助</div></div>
+      <div class="scard"><div class="si">🤝</div><div class="st">定期面談</div><div class="sd">3ヶ月ごとの面談・状況報告</div></div>
+    </div>
+    <div class="sfoot">法律で定められた<b>義務的支援10項目</b>を当社が代行。企業様の事務負担を大きく軽減します。</div>
+  </section>
+
+  <!-- 9. MONEY (foreign) -->
+  <section class="slide">
+    <span class="tab t-navy">外国人材の場合</span>
+    <h2 class="head">お金の流れ（紹介手数料 ＋ 登録支援・管理費）</h2>
+    <div class="svgflow">
+      <svg viewBox="0 0 1136 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="お金の流れ図">
+        <defs>
+          <marker id="arrG2" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#475360"/></marker>
+          <marker id="arrO2" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#E8820C"/></marker>
+        </defs>
+        <line x1="262" y1="62" x2="876" y2="62" stroke="#475360" stroke-width="3" marker-end="url(#arrG2)"/>
+        <text x="569" y="46" text-anchor="middle" fill="#1A2026" font-size="21" font-weight="900">直接雇用</text>
+        <text x="569" y="88" text-anchor="middle" fill="#5B6670" font-size="15" font-weight="700">給与・社会保険等</text>
+        <line x1="125" y1="104" x2="125" y2="194" stroke="#E8820C" stroke-width="3" marker-end="url(#arrO2)"/>
+        <text x="152" y="146" fill="#1A2026" font-size="17" font-weight="900">紹介手数料 <tspan fill="#5B6670" font-size="14">※採用決定時のみ</tspan></text>
+        <text x="152" y="174" fill="#E8820C" font-size="18" font-weight="900">毎月の登録支援・管理費 <tspan font-size="14">※継続</tspan></text>
+        <rect x="0" y="20" width="250" height="84" rx="9" fill="#173A5E"/>
+        <text x="125" y="72" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">採用企業様</text>
+        <rect x="886" y="20" width="250" height="84" rx="9" fill="#1F9D57"/>
+        <text x="1011" y="72" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">外国人材</text>
+        <rect x="0" y="200" width="250" height="84" rx="9" fill="#E8820C"/>
+        <text x="125" y="252" text-anchor="middle" fill="#fff" font-size="27" font-weight="900">当社</text>
+      </svg>
+    </div>
+    <div class="money-foot">
+      紹介手数料は<b>採用決定時のみ</b>／登録支援・管理費は<b>毎月（継続）</b>いただきます。<br>
+      ※管理費は「派遣料」ではありません。外国人材の生活支援・行政手続き・面談等の受託費用です（<b>業界相場は月額3万円以下が約9割</b>）。
+    </div>
+  </section>
+
+  <!-- 10. COMPARISON -->
+  <section class="slide">
+    <span class="tab t-navy">他サービスとの比較</span>
+    <h2 class="head">人材紹介と人材派遣の違い</h2>
+    <div class="ctable">
+      <div class="crow headrow"><div class="c0">比較項目</div><div class="c1">人材紹介（当社のサービス）</div><div class="c2">人材派遣</div></div>
+      <div class="crow"><div class="c0">雇用主</div><div class="c1">採用企業様</div><div class="c2">派遣会社</div></div>
+      <div class="crow"><div class="c0">給与支払い</div><div class="c1">採用企業様</div><div class="c2">派遣会社</div></div>
+      <div class="crow"><div class="c0">当社の役割</div><div class="c1">人材の紹介・採用支援（＋外国人支援）</div><div class="c2">スタッフを送り業務をさせる</div></div>
+      <div class="crow"><div class="c0">費用</div><div class="c1">紹介手数料（＋登録支援費）</div><div class="c2">毎月の派遣料金</div></div>
+    </div>
+  </section>
+
+  <!-- 11. SUMMARY + CTA -->
+  <section class="slide">
+    <span class="tab t-orange">まとめ</span>
+    <h2 class="head">企業様に知っていただきたい3つのこと</h2>
+    <div class="sumlist">
+      <div class="sitem"><div class="n">1</div><div class="tx">当社は「人材派遣」ではなく、<b>「人材紹介（直接雇用）」</b>のサービスです。</div></div>
+      <div class="sitem"><div class="n">2</div><div class="tx"><b>【日本人材】</b>採用決定時のみ紹介手数料が発生。早期退職には返金保証があります。</div></div>
+      <div class="sitem"><div class="n">3</div><div class="tx"><b>【外国人材】</b>採用後の継続支援（登録支援）まで一括でお任せいただけます。</div></div>
+    </div>
+  </section>
+
+  <div class="brand">株式会社キムフーズ</div>
+</div></div>
+
+<div id="progress-spacer"></div>
+<div class="hint">← → / スワイプ / クリックでめくれます</div>
+<div id="chrome">
+  <button class="navbtn" id="prev" aria-label="前のスライド">‹</button>
+  <span id="counter">1 / 11</span>
+  <button class="navbtn" id="next" aria-label="次のスライド">›</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    counter.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+  }
+  function next(){hideHint();show(i+1)} function prev(){hideHint();show(i-1)}
+  const hint=document.querySelector('.hint');
+  let hintGone=false;
+  function hideHint(){if(!hintGone){hintGone=true;hint.style.opacity='0'}}
+  setTimeout(hideHint,4500);
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')next();
+    if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
+  });
+  let rotated=false;
+  // tap zones — navigate by the slide's reading axis (X normally, Y when rotated)
+  stage.addEventListener('click',e=>{
+    const r=stage.getBoundingClientRect();
+    if(rotated){ (e.clientY-r.top > r.height*0.5)?next():prev(); }
+    else { (e.clientX-r.left > r.width*0.5)?next():prev(); }
+  });
+  // swipe — horizontal normally, vertical when rotated (down = next)
+  let sx=0,sy=0;
+  stage.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(rotated){ if(Math.abs(dy)>45)(dy>0?next():prev()); }
+    else { if(Math.abs(dx)>45)(dx<0?next():prev()); }
+  },{passive:true});
+  // scale (and rotate on portrait phones) to fit viewport without breaking layout
+  function fit(){
+    const chrome=72;
+    const portrait = window.innerHeight > window.innerWidth && window.innerWidth < 760;
+    rotated = portrait;
+    if(portrait){
+      // rotate the 16:9 slide to fill a portrait screen; long screen edge becomes slide width
+      const scale=Math.min((window.innerHeight-chrome-16)/1280,(window.innerWidth-12)/720);
+      stage.style.transform='translateY(-'+(chrome/2)+'px) rotate(90deg) scale('+scale+')';
+    } else {
+      const scale=Math.min((window.innerWidth-46)/1280,(window.innerHeight-chrome-8)/720);
+      stage.style.transform='scale('+scale+')';
+    }
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',()=>setTimeout(fit,150));
+  fit();show(0);
+</script>
+</body>
+</html>
